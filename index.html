@@ -3,31 +3,23 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Learning and Decisions Lab — IISER Bhopal</title>
+  <title>Learning &amp; Decisions Lab — IISER Bhopal</title>
   <meta
     name="description"
-    content="Learning and Decisions Lab at IISER Bhopal: research in reinforcement learning, bandits, safe sequential decision-making, and multi-agent control."
+    content="Learning &amp; Decisions Lab at IISER Bhopal: research in reinforcement learning, bandits, safe sequential decision-making, and multi-agent control."
   >
   <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fafaf8">
   <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0b1120">
 
   <!-- Open Graph (add og:url and absolute og:image once your domain is live) -->
-  <meta property="og:title" content="Learning and Decisions Lab — IISER Bhopal">
+  <meta property="og:title" content="Learning &amp; Decisions Lab — IISER Bhopal">
   <meta
     property="og:description"
-    content="Learning and Decisions Lab at the Indian Institute of Science Education and Research, Bhopal."
+    content="Learning &amp; Decisions Lab at the Indian Institute of Science Education and Research, Bhopal."
   >
   <meta property="og:type" content="website">
 
   <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
-
-  <!-- IBM Plex Suite with graceful system fallbacks if offline -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Serif:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&display=swap"
-    rel="stylesheet"
-  >
 
   <!-- Zero-flash dual-theme bootstrap (runs before CSS paints) -->
   <script>
@@ -81,7 +73,7 @@
       gap: 0.75rem;
       font-family: var(--font-mono);
       font-size: clamp(0.68rem, 1.8vw, 0.78rem);
-      font-weight: 500;
+      font-weight: 400;
       line-height: 1.45;
       letter-spacing: 0.08em;
       text-transform: uppercase;
@@ -101,9 +93,9 @@
     .monograph-title {
       font-family: var(--font-serif);
       font-size: clamp(2.25rem, 10vw, 8rem);
-      font-weight: 500;
-      line-height: 1.04;
-      letter-spacing: -0.028em;
+      font-weight: 700;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
       color: var(--text);
       margin: 0;
       max-width: 100%;
@@ -117,7 +109,7 @@
 
     .monograph-accent {
       font-style: italic;
-      font-weight: 500;
+      font-weight: 700;
       color: var(--accent);
     }
 
@@ -166,7 +158,7 @@
       display: inline;
       font-family: var(--font-mono);
       font-size: 0.95rem;
-      font-weight: 600;
+      font-weight: 700;
       color: var(--text);
       margin-right: 0.45rem;
     }
@@ -206,8 +198,8 @@
     .editorial-entry h2 {
       font-family: var(--font-serif);
       font-size: clamp(1.45rem, 2.2vw, 1.8rem);
-      font-weight: 600;
-      line-height: 1.2;
+      font-weight: 700;
+      line-height: 1.22;
       margin: 0;
       color: var(--text);
     }
@@ -275,7 +267,7 @@
     .news-inline-link {
       margin-left: 0.35rem;
       font-size: 0.9rem;
-      font-weight: 500;
+      font-weight: 400;
       color: var(--accent);
       text-decoration: underline;
       text-decoration-color: var(--border-strong);
@@ -305,7 +297,7 @@
     .cta-band h2 {
       font-family: var(--font-serif);
       font-size: clamp(1.35rem, 2.2vw, 1.7rem);
-      font-weight: 600;
+      font-weight: 700;
       margin: 0 0 0.4rem;
       color: var(--text);
     }
@@ -400,7 +392,7 @@
 
       .monograph-title {
         line-height: 1.08;
-        letter-spacing: -0.02em;
+        letter-spacing: -0.025em;
       }
 
       .monograph-rule {
@@ -432,11 +424,11 @@
     <section class="hero-editorial hero-monograph" aria-labelledby="hero-title">
       <div class="container">
         <div class="monograph-inner">
-          <p class="monograph-kicker" id="hero-institute">
+          <!-- <p class="monograph-kicker" id="hero-institute">
             Indian Institute of Science Education and Research, Bhopal
-          </p>
+          </p> -->
           <h1 class="monograph-title" id="hero-title">
-            Learning <span class="monograph-conj">&</span><br>
+            Learning <span class="monograph-conj">&amp;</span><br>
             <em class="monograph-accent">Decisions</em> Lab
           </h1>
           <div class="monograph-rule" aria-hidden="true"></div>
@@ -463,7 +455,7 @@
             <h2>About the Lab</h2>
             <div class="editorial-prose">
               <p>
-                The Learning and Decisions Lab at IISER Bhopal studies how agents learn to make
+                The Learning &amp; Decisions Lab at IISER Bhopal studies how agents learn to make
                 reliable sequential decisions under uncertainty. Our work sits at the intersection
                 of reinforcement learning, online learning, probability, and control, pairing
                 mathematical analysis with focused empirical experiments.
@@ -553,7 +545,7 @@
         return trimmed;
       }
 
-      // 1. Hydrate hero metadata from data.js (preserves Monograph italic styling)
+      // 1. Hydrate hero metadata from data.js (preserves Monograph italic styling and '&')
       const meta = LAB_DATA.meta || {};
       const heroInst = document.getElementById("hero-institute");
       if (heroInst && meta.institute) {
@@ -565,7 +557,7 @@
         const match = cleanName.match(/^learning\s+(and|&)\s+(decisions?)\s+lab$/i);
         if (match) {
           heroTitle.innerHTML =
-            'Learning <span class="monograph-conj">' + esc(match[1]) + '</span><br>' +
+            'Learning <span class="monograph-conj">&amp;</span><br>' +
             '<em class="monograph-accent">' + esc(match[2]) + '</em> Lab';
         } else {
           heroTitle.textContent = cleanName;
