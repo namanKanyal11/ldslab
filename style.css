@@ -1,11 +1,11 @@
 /* ==========================================================================
    Learning & Decisions Lab (LDL) — IISER Bhopal
-   Shared Stylesheet: Archival Paper & Cobalt (Light) <-> Midnight Policy (Dark)
-   Footer: Midnight Slate (#111b2e) unified across both themes
+   Shared Stylesheet: Archival Paper & Cobalt
+   Footer: Midnight Slate (#111b2e)
    100% static CSS — no preprocessor or build step required.
    ========================================================================== */
 
-/* ---------- 1. Design Tokens: Archival Paper & Cobalt (Light, default) ---------- */
+/* ---------- 1. Design Tokens: Archival Paper & Cobalt ---------- */
 :root {
   color-scheme: light;
 
@@ -31,7 +31,7 @@
   --trap: #be123c;           /* Rose for RL trap state -1 */
   --trap-soft: #ffe4e6;
 
-  /* Footer tokens — Midnight Slate (unified across Light and Dark modes) */
+  /* Footer tokens — Midnight Slate */
   --footer-bg: #111b2e;
   --footer-border: #243451;
   --footer-heading: #e8eef7;
@@ -61,42 +61,7 @@
   --ease: 180ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* ---------- 2. Design Tokens: Midnight Policy (Dark) ---------- */
-[data-theme="dark"] {
-  color-scheme: dark;
-
-  --bg: #0b1120;
-  --surface: #111b2e;
-  --surface-alt: #18253e;
-  --nav-bg: #0b1120;
-  --border: #243451;
-  --border-strong: #354b72;
-
-  --text: #e8eef7;
-  --text-muted: #94a3b8;
-
-  --accent: #60a5fa;         /* Policy blue */
-  --accent-hover: #93c5fd;
-  --accent-soft: rgba(96, 165, 250, 0.14);
-  --accent-contrast: #0b1120;
-
-  --reward: #fbbf24;         /* Gold reward accent */
-  --reward-soft: rgba(251, 191, 36, 0.16);
-  --start: #2dd4bf;
-  --start-soft: rgba(45, 212, 191, 0.16);
-  --trap: #fb7185;
-  --trap-soft: rgba(251, 113, 133, 0.16);
-
-  /* Footer stays unified Midnight Slate via :root tokens above */
-
-  --hero-wash: var(--bg);
-
-  --shadow-sm: none;
-  --shadow-md: 0 6px 18px -8px rgba(0, 0, 0, 0.45);
-  --shadow-lg: 0 18px 42px -14px rgba(0, 0, 0, 0.65);
-}
-
-/* ---------- 3. Reset & Base ---------- */
+/* ---------- 2. Reset & Base ---------- */
 *,
 *::before,
 *::after {
@@ -120,7 +85,6 @@ body {
   font-size: 16px;
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
-  transition: background-color 220ms ease, color 220ms ease;
 }
 
 main {
@@ -160,7 +124,7 @@ textarea {
   border-radius: 3px;
 }
 
-/* ---------- 4. Accessibility Skip Link ---------- */
+/* ---------- 3. Accessibility Skip Link ---------- */
 .skip-link {
   position: absolute;
   left: -9999px;
@@ -179,7 +143,7 @@ textarea {
   color: var(--accent-contrast);
 }
 
-/* ---------- 5. Typography ---------- */
+/* ---------- 4. Typography ---------- */
 h1,
 h2,
 h3,
@@ -244,7 +208,7 @@ p:last-child {
   font-variant-numeric: tabular-nums;
 }
 
-/* ---------- 6. Containers & Sections ---------- */
+/* ---------- 5. Containers & Sections ---------- */
 .container {
   width: 100%;
   max-width: var(--max-width);
@@ -289,14 +253,13 @@ p:last-child {
   white-space: nowrap;
 }
 
-/* ---------- 7. Sticky Navbar (Solid Ground, No Progress Bar) ---------- */
+/* ---------- 6. Sticky Navbar (Solid Ground, No Progress Bar) ---------- */
 .site-header {
   position: sticky;
   top: 0;
   z-index: 100;
   background: var(--nav-bg);
   border-bottom: 1px solid var(--border);
-  transition: background-color 220ms ease, border-color 220ms ease;
 }
 
 .progress-bar {
@@ -420,23 +383,6 @@ p:last-child {
   height: 18px;
 }
 
-/* Theme toggle icon swap */
-.theme-toggle .icon-sun {
-  display: none;
-}
-
-.theme-toggle .icon-moon {
-  display: block;
-}
-
-[data-theme="dark"] .theme-toggle .icon-sun {
-  display: block;
-}
-
-[data-theme="dark"] .theme-toggle .icon-moon {
-  display: none;
-}
-
 .menu-toggle {
   display: none;
 }
@@ -494,7 +440,7 @@ p:last-child {
   }
 }
 
-/* ---------- 8. Buttons ---------- */
+/* ---------- 7. Buttons ---------- */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -553,14 +499,14 @@ p:last-child {
   font-size: 0.84rem;
 }
 
-/* ---------- 9. Cards, Pills & Archival Tags ---------- */
+/* ---------- 8. Cards, Pills & Archival Tags ---------- */
 .card {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
   padding: 1.4rem;
   box-shadow: var(--shadow-sm);
-  transition: border-color var(--ease), background-color 220ms ease;
+  transition: border-color var(--ease);
 }
 
 .card-hover:hover {
@@ -612,7 +558,7 @@ p:last-child {
   border-color: transparent;
 }
 
-/* ---------- 10. Layout Utilities ---------- */
+/* ---------- 9. Layout Utilities ---------- */
 .grid-2 {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -765,7 +711,7 @@ p:last-child {
   }
 }
 
-/* ---------- 11. Tables ---------- */
+/* ---------- 10. Tables ---------- */
 .table-wrap {
   width: 100%;
   overflow-x: auto;
@@ -801,7 +747,7 @@ tbody tr:last-child td {
   border-bottom: none;
 }
 
-/* ---------- 12. Form Controls ---------- */
+/* ---------- 11. Form Controls ---------- */
 .input,
 .select {
   padding: 0.56rem 0.85rem;
@@ -820,14 +766,13 @@ tbody tr:last-child td {
   box-shadow: 0 0 0 3px var(--accent-soft);
 }
 
-/* ---------- 13. Footer (Unified Midnight Slate) ---------- */
+/* ---------- 12. Footer (Midnight Slate) ---------- */
 .site-footer {
   border-top: 1px solid var(--footer-border);
   background: var(--footer-bg);
   padding-block: 2.5rem 2rem;
   font-size: 0.9rem;
   color: var(--footer-text);
-  transition: background-color 220ms ease, border-color 220ms ease, color 220ms ease;
 }
 
 .site-footer p {
@@ -894,7 +839,7 @@ tbody tr:last-child td {
   }
 }
 
-/* ---------- 14. Modal & Toast ---------- */
+/* ---------- 13. Modal & Toast ---------- */
 .modal-backdrop {
   position: fixed;
   inset: 0;
@@ -947,7 +892,7 @@ tbody tr:last-child td {
   transform: translateY(0);
 }
 
-/* ---------- 15. Reduced Motion ---------- */
+/* ---------- 14. Reduced Motion ---------- */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

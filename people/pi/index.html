@@ -3,49 +3,21 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Principal Investigator — Learning and Decisions Lab | IISER Bhopal</title>
+  <title>Principal Investigator — Learning &amp; Decisions Lab | IISER Bhopal</title>
   <meta
     name="description"
-    content="Profile, research summary, office address, links, and research interests of the Principal Investigator at the Learning and Decisions Lab, IISER Bhopal."
+    content="Profile, research summary, office address, links, and research interests of the Principal Investigator at the Learning &amp; Decisions Lab, IISER Bhopal."
   >
-  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f8f9fc">
-  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0b1120">
+  <meta name="theme-color" content="#fafaf8">
 
-  <meta property="og:title" content="Principal Investigator — Learning and Decisions Lab">
+  <meta property="og:title" content="Principal Investigator — Learning &amp; Decisions Lab">
   <meta
     property="og:description"
-    content="Principal Investigator at the Learning and Decisions Lab, IISER Bhopal."
+    content="Principal Investigator at the Learning &amp; Decisions Lab, IISER Bhopal."
   >
   <meta property="og:type" content="profile">
 
   <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
-
-  <!-- Optional editorial typography with graceful system fallbacks if offline -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Serif:ital,wght@0,500;0,600;1,400&display=swap"
-    rel="stylesheet"
-  >
-
-  <!-- Zero-flash dual-theme bootstrap (runs before CSS paints) -->
-  <script>
-    (function () {
-      try {
-        var saved = localStorage.getItem("ldl-theme");
-        var theme =
-          saved === "dark" || saved === "light"
-            ? saved
-            : window.matchMedia("(prefers-color-scheme: dark)").matches
-              ? "dark"
-              : "light";
-        document.documentElement.setAttribute("data-theme", theme);
-      } catch (e) {
-        document.documentElement.setAttribute("data-theme", "light");
-      }
-    })();
-  </script>
-
   <link rel="stylesheet" href="../../style.css">
 
   <!-- Simplified PI Profile scoped styles -->
@@ -80,11 +52,11 @@
 
     .breadcrumb .current {
       color: var(--text);
-      font-weight: 600;
+      font-weight: 700;
     }
 
     .pi-stage {
-      padding-block: clamp(2.5rem, 6vw, 4.25rem);
+      padding-block: clamp(2.25rem, 6vw, 4.25rem);
     }
 
     .pi-profile-card {
@@ -94,7 +66,7 @@
       grid-template-columns: 270px minmax(0, 1fr);
       gap: 2.5rem;
       align-items: start;
-      padding: clamp(1.6rem, 3.5vw, 2.5rem);
+      padding: clamp(1.5rem, 3.5vw, 2.5rem);
       border-radius: var(--radius-lg);
       border: 1px solid var(--border);
       background: var(--surface);
@@ -104,6 +76,10 @@
         var(--accent-soft) 0%,
         transparent 68%
       );
+    }
+
+    .pi-profile-card > * {
+      min-width: 0;
     }
 
     .pi-portrait {
@@ -131,14 +107,15 @@
 
     .pi-header h1 {
       font-family: var(--font-serif);
-      font-size: clamp(1.85rem, 3.2vw, 2.45rem);
-      line-height: 1.15;
+      font-size: clamp(1.75rem, 3.2vw, 2.45rem);
+      font-weight: 700;
+      line-height: 1.18;
       margin-bottom: 0.35rem;
     }
 
     .pi-role {
       font-size: 0.98rem;
-      font-weight: 600;
+      font-weight: 700;
       color: var(--accent);
       margin-bottom: 0.15rem;
     }
@@ -153,7 +130,6 @@
       font-size: 1rem;
       line-height: 1.7;
       color: var(--text);
-      opacity: 0.92;
       margin: 0;
       max-width: 60ch;
     }
@@ -162,7 +138,7 @@
       display: block;
       font-family: var(--font-mono);
       font-size: 0.72rem;
-      font-weight: 600;
+      font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.05em;
       color: var(--text-muted);
@@ -183,6 +159,7 @@
     .pi-meta-value {
       color: var(--text);
       word-break: break-word;
+      overflow-wrap: anywhere;
     }
 
     .pi-email-row {
@@ -193,13 +170,14 @@
     }
 
     .copy-chip {
-      padding: 0.22rem 0.56rem;
+      padding: 0.24rem 0.6rem;
       border-radius: 6px;
       border: 1px solid var(--border);
       background: var(--surface-alt);
       color: var(--text-muted);
       font-family: var(--font-mono);
-      font-size: 0.72rem;
+      font-size: 0.74rem;
+      font-weight: 700;
       cursor: pointer;
       transition: border-color var(--ease), color var(--ease);
     }
@@ -223,16 +201,37 @@
     @media (max-width: 720px) {
       .pi-profile-card {
         grid-template-columns: 1fr;
-        gap: 1.6rem;
+        gap: 1.5rem;
       }
 
       .pi-portrait {
-        max-width: 220px;
+        max-width: 210px;
         margin-inline: auto;
       }
 
       .pi-header {
         text-align: center;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .pi-stage {
+        padding-block: 1.75rem 2.5rem;
+      }
+
+      .pi-profile-card {
+        padding: 1.25rem;
+        gap: 1.25rem;
+      }
+
+      .pi-links-row {
+        flex-direction: column;
+      }
+
+      .pi-links-row .btn,
+      .pi-back-row .btn {
+        width: 100%;
+        justify-content: center;
       }
     }
   </style>
@@ -283,7 +282,7 @@
       const pi = (LAB_DATA.people && LAB_DATA.people.pi) || {};
 
       if (pi.name) {
-        document.title = pi.name + " — Learning and Decisions Lab | IISER Bhopal";
+        document.title = pi.name + " — Learning & Decisions Lab | IISER Bhopal";
         document.getElementById("breadcrumb-name").textContent = pi.name;
       }
 
@@ -312,8 +311,8 @@
 
       const linksHtml =
         profileLinkBtn("Google Scholar", pi.scholar) +
-        profileLinkBtn("Homepage", pi.Homepage) +
-        profileLinkBtn("LinkedIn", pi.linkedin) 
+        profileLinkBtn("Homepage", pi.Homepage || pi.homepage || pi.website) +
+        profileLinkBtn("LinkedIn", pi.linkedin);
 
       const interests = Array.isArray(pi.interests) ? pi.interests.filter(Boolean) : [];
       const interestsHtml = interests

@@ -8,8 +8,7 @@
     name="description"
     content="Learning &amp; Decisions Lab at IISER Bhopal: research in reinforcement learning, bandits, safe sequential decision-making, and multi-agent control."
   >
-  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fafaf8">
-  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0b1120">
+  <meta name="theme-color" content="#fafaf8">
 
   <!-- Open Graph (add og:url and absolute og:image once your domain is live) -->
   <meta property="og:title" content="Learning &amp; Decisions Lab — IISER Bhopal">
@@ -20,25 +19,6 @@
   <meta property="og:type" content="website">
 
   <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
-
-  <!-- Zero-flash dual-theme bootstrap (runs before CSS paints) -->
-  <script>
-    (function () {
-      try {
-        var saved = localStorage.getItem("ldl-theme");
-        var theme =
-          saved === "dark" || saved === "light"
-            ? saved
-            : window.matchMedia("(prefers-color-scheme: dark)").matches
-              ? "dark"
-              : "light";
-        document.documentElement.setAttribute("data-theme", theme);
-      } catch (e) {
-        document.documentElement.setAttribute("data-theme", "light");
-      }
-    })();
-  </script>
-
   <link rel="stylesheet" href="./style.css">
 
   <!-- Home page scoped styles (reuses shared CSS variables from style.css) -->
@@ -134,7 +114,6 @@
       padding-block: 0;
       border-bottom: 1px solid var(--border);
       background: var(--bg);
-      transition: background-color 220ms ease, border-color 220ms ease;
     }
 
     .stats-strip {
@@ -148,6 +127,7 @@
     .stat-item {
       padding: 1rem 1.25rem;
       text-align: center;
+      min-width: 0;
     }
 
     .stat-item + .stat-item {
@@ -181,6 +161,10 @@
       gap: 1.15rem 3.5rem;
       align-items: start;
       padding-block: clamp(1.75rem, 3.5vw, 2.5rem);
+    }
+
+    .editorial-entry > * {
+      min-width: 0;
     }
 
     .editorial-entry + .editorial-entry {
@@ -261,6 +245,7 @@
       line-height: 1.6;
       color: var(--text);
       margin: 0;
+      min-width: 0;
       overflow-wrap: break-word;
     }
 
@@ -292,6 +277,10 @@
       border-radius: var(--radius-lg);
       border: 1px solid var(--border);
       background: var(--surface);
+    }
+
+    .cta-band > div {
+      min-width: 0;
     }
 
     .cta-band h2 {
@@ -376,7 +365,7 @@
       .cta-band {
         flex-direction: column;
         align-items: flex-start;
-        padding: 1.6rem;
+        padding: 1.5rem;
       }
     }
 
@@ -408,9 +397,19 @@
         max-width: 280px;
       }
 
-      .hero-monograph .hero-actions .btn {
+      .hero-monograph .hero-actions .btn,
+      .cta-actions .btn {
+        width: 100%;
         justify-content: center;
         text-align: center;
+      }
+
+      .cta-band {
+        padding: 1.25rem;
+      }
+
+      .cta-actions {
+        width: 100%;
       }
     }
   </style>
@@ -441,7 +440,7 @@
     </section>
 
     <!-- Compact Lab Snapshot Strip -->
-    <section class="stats-section" aria-label="Lab snapshot">
+    <section class="stats-section" id="stats-section" aria-label="Lab snapshot">
       <div class="container">
         <ul class="stats-strip" id="stats-strip"></ul>
       </div>
@@ -565,18 +564,23 @@
       }
 
       // 2. Render Compact Lab Snapshot Strip
+      const statsSection = document.getElementById("stats-section");
       const statsEl = document.getElementById("stats-strip");
       const stats = Array.isArray(LAB_DATA.stats) ? LAB_DATA.stats : [];
-      statsEl.innerHTML = stats
-        .map(function (s) {
-          return (
-            '<li class="stat-item">' +
-            '<span class="stat-value">' + esc(s.value) + "</span>" +
-            '<span class="stat-label">' + esc(s.label) + "</span>" +
-            "</li>"
-          );
-        })
-        .join("");
+      if (!stats.length) {
+        statsSection.style.display = "none";
+      } else {
+        statsEl.innerHTML = stats
+          .map(function (s) {
+            return (
+              '<li class="stat-item">' +
+              '<span class="stat-value">' + esc(s.value) + "</span>" +
+              '<span class="stat-label">' + esc(s.label) + "</span>" +
+              "</li>"
+            );
+          })
+          .join("");
+      }
 
       // 3. About the Lab & Vision (reads optional LAB_DATA.about; falls back to HTML above)
       const aboutMount = document.getElementById("about-vision-mount");

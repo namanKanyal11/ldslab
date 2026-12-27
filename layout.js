@@ -1,13 +1,11 @@
 /* ==========================================================================
-   Learning and Decisions Lab (LDL) — Shared Layout & Theme Engine
+   Learning & Decisions Lab (LDL) — Shared Layout Engine
    Requires <body data-root="./" data-page="home"> (adjust data-root per depth:
    "./" at root, "../" in subpages, "../../" in people/pi/index.html).
    ========================================================================== */
 
 (function () {
   "use strict";
-
-  const THEME_KEY = "ldl-theme";
 
   const NAV_ITEMS = [
     { id: "home", label: "Home", href: "" },
@@ -19,6 +17,14 @@
     { id: "contact", label: "Contact", href: "contact/" }
   ];
 
+  // Ensure light mode and clear any previously saved dark-mode preference
+  document.documentElement.removeAttribute("data-theme");
+  try {
+    localStorage.removeItem("ldl-theme");
+  } catch (e) {
+    /* ignore storage failures in private mode */
+  }
+
   // Read global LAB_DATA safely (const in data.js creates a lexical binding, not window.LAB_DATA)
   const DATA = typeof LAB_DATA !== "undefined" ? LAB_DATA : {};
   if (typeof LAB_DATA === "undefined") {
@@ -29,11 +35,11 @@
 
   const META = Object.assign(
     {
-      labName: "Learning and Decisions Lab",
+      labName: "Learning & Decisions Lab",
       shortName: "LDL",
       institute: "Indian Institute of Science Education and Research, Bhopal",
       instituteShort: "IISER Bhopal",
-      email: "pi@iiserb.ac.in",
+      email: "vivekdeulkar@iiserb.ac.in",
       locationLines: ["[Room XXX, Academic Building]", "IISER Bhopal, Bhauri, MP 462066"],
       mapsUrl: "https://www.google.com/maps/search/?api=1&query=IISER+Bhopal+Bhauri+Madhya+Pradesh+462066",
       joinFormUrl: "#",
@@ -71,74 +77,6 @@
 
   function isExternalUrl(url) {
     return /^https?:\/\//i.test(String(url || "").trim());
-  }
-
-  // ---------- Theme Handling (Paper & Cobalt <-> Midnight Policy) ----------
-  function getSavedTheme() {
-    try {
-      const saved = localStorage.getItem(THEME_KEY);
-      return saved === "dark" || saved === "light" ? saved : null;
-    } catch (e) {
-      return null;
-    }
-  }
-
-  function getPreferredTheme() {
-    const saved = getSavedTheme();
-    if (saved) return saved;
-    return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches
-      ? "dark"
-      : "light";
-  }
-
-  function getTheme() {
-    return document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
-  }
-
-  function updateThemeToggleButtons(theme) {
-    const label = theme === "dark"
-      ? "Switch to Paper & Cobalt (light mode)"
-      : "Switch to Midnight Policy (dark mode)";
-    document.querySelectorAll(".theme-toggle").forEach(function (btn) {
-      btn.setAttribute("aria-label", label);
-      btn.setAttribute("title", label);
-    });
-  }
-
-  function setTheme(theme, persist) {
-    const normalized = theme === "dark" ? "dark" : "light";
-    document.documentElement.setAttribute("data-theme", normalized);
-    if (persist) {
-      try {
-        localStorage.setItem(THEME_KEY, normalized);
-      } catch (e) {
-        /* ignore storage failures in private mode */
-      }
-    }
-    updateThemeToggleButtons(normalized);
-    window.dispatchEvent(new CustomEvent("ldl:themechange", { detail: { theme: normalized } }));
-  }
-
-  function toggleTheme() {
-    setTheme(getTheme() === "dark" ? "light" : "dark", true);
-  }
-
-  // Sync theme attribute immediately if the inline <head> snippet wasn't present
-  setTheme(getPreferredTheme(), false);
-
-  // Follow OS theme changes only when the visitor hasn't chosen manually
-  if (window.matchMedia) {
-    const mq = window.matchMedia("(prefers-color-scheme: dark)");
-    const handleSystemChange = function (e) {
-      if (!getSavedTheme()) {
-        setTheme(e.matches ? "dark" : "light", false);
-      }
-    };
-    if (mq.addEventListener) {
-      mq.addEventListener("change", handleSystemChange);
-    } else if (mq.addListener) {
-      mq.addListener(handleSystemChange);
-    }
   }
 
   // ---------- Toast Notification ----------
@@ -189,7 +127,7 @@
     }
   }
 
-  // ---------- Inline Adaptive Logo & Icons ----------
+  // ---------- Inline Logo & Menu Icon ----------
   function logoSvg() {
     return (
       '<svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">' +
@@ -202,17 +140,6 @@
       "</svg>"
     );
   }
-
-  const SUN_ICON =
-    '<svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
-    '<circle cx="12" cy="12" r="4"/>' +
-    '<path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>' +
-    "</svg>";
-
-  const MOON_ICON =
-    '<svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
-    '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>' +
-    "</svg>";
 
   const MENU_ICON =
     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
@@ -249,28 +176,18 @@
       logoSvg() +
       '    <span class="brand-text">' +
       '      <span class="brand-name">' + escapeHtml(META.labName) + "</span>" +
-      '      <span class="brand-sub">' + escapeHtml(META.instituteShort) + "</span>" +
       "    </span>" +
       "  </a>" +
       '  <nav aria-label="Primary navigation">' +
       '    <ul class="nav-links">' + linksHtml + "</ul>" +
       "  </nav>" +
-      '  <div class="nav-actions">' +
-      '    <button type="button" class="icon-btn theme-toggle" aria-label="Toggle color theme">' +
-      SUN_ICON + MOON_ICON +
-      "    </button>" +
-      '    <button type="button" class="icon-btn menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav">' +
+      '  <button type="button" class="icon-btn menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav">' +
       MENU_ICON +
-      "    </button>" +
-      "  </div>" +
+      "  </button>" +
       "</div>" +
       '<nav id="mobile-nav" class="mobile-nav" aria-label="Mobile navigation">' +
       "  <ul>" + linksHtml + "</ul>" +
       "</nav>";
-
-    // Bind theme switcher
-    header.querySelector(".theme-toggle").addEventListener("click", toggleTheme);
-    updateThemeToggleButtons(getTheme());
 
     // Bind mobile menu drawer
     const menuBtn = header.querySelector(".menu-toggle");
@@ -408,9 +325,9 @@
     escapeHtml: escapeHtml,
     isPlaceholderUrl: isPlaceholderUrl,
     isExternalUrl: isExternalUrl,
-    getTheme: getTheme,
-    setTheme: setTheme,
-    toggleTheme: toggleTheme,
+    getTheme: function () {
+      return "light";
+    },
     copyText: copyText,
     showToast: showToast
   };

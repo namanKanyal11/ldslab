@@ -3,49 +3,21 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Interactive RL Play — Learning and Decisions Lab | IISER Bhopal</title>
+  <title>Interactive RL Play — Learning &amp; Decisions Lab | IISER Bhopal</title>
   <meta
     name="description"
-    content="Interactive Gridworld and Value Iteration playground from the Learning and Decisions Lab at IISER Bhopal. Relocate the start state S, edit walls, run Bellman sweeps, and watch the optimal policy agent navigate."
+    content="Interactive Gridworld and Value Iteration playground from the Learning &amp; Decisions Lab at IISER Bhopal. Relocate the start state S, edit walls, run Bellman sweeps, and watch the optimal policy agent navigate."
   >
-  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f8f9fc">
-  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0b1120">
+  <meta name="theme-color" content="#fafaf8">
 
-  <meta property="og:title" content="Interactive RL Play — Learning and Decisions Lab">
+  <meta property="og:title" content="Interactive RL Play — Learning &amp; Decisions Lab">
   <meta
     property="og:description"
-    content="Playable Gridworld Value Iteration play with selectable Start S, discount factor controls, slip noise, and animated optimal path playback."
+    content="Playable Gridworld Value Iteration playground with selectable Start S, discount factor controls, slip noise, and animated optimal path playback."
   >
   <meta property="og:type" content="website">
 
   <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
-
-  <!-- Optional editorial typography with graceful system fallbacks if offline -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Serif:ital,wght@0,500;0,600;1,400&display=swap"
-    rel="stylesheet"
-  >
-
-  <!-- Zero-flash dual-theme bootstrap (runs before CSS paints) -->
-  <script>
-    (function () {
-      try {
-        var saved = localStorage.getItem("ldl-theme");
-        var theme =
-          saved === "dark" || saved === "light"
-            ? saved
-            : window.matchMedia("(prefers-color-scheme: dark)").matches
-              ? "dark"
-              : "light";
-        document.documentElement.setAttribute("data-theme", theme);
-      } catch (e) {
-        document.documentElement.setAttribute("data-theme", "light");
-      }
-    })();
-  </script>
-
   <link rel="stylesheet" href="../style.css">
 
   <!-- RL Play scoped styles (reuses shared CSS variables from ../style.css) -->
@@ -62,6 +34,7 @@
       position: relative;
       display: flex;
       flex-direction: column;
+      min-width: 0;
       gap: 0.45rem;
       padding: 1rem 1.05rem;
       border-radius: var(--radius-md);
@@ -72,9 +45,16 @@
       transition: border-color var(--ease), box-shadow var(--ease), background-color var(--ease);
     }
 
-    .step-card:hover {
-      border-color: var(--border-strong);
-      box-shadow: var(--shadow-sm);
+    @media (hover: hover) {
+      .step-card:hover {
+        border-color: var(--border-strong);
+        box-shadow: var(--shadow-sm);
+      }
+
+      .mode-btn:hover {
+        border-color: var(--border-strong);
+        color: var(--text);
+      }
     }
 
     .step-card.is-active {
@@ -89,7 +69,7 @@
       gap: 0.4rem;
       font-family: var(--font-mono);
       font-size: 0.72rem;
-      font-weight: 600;
+      font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.04em;
       color: var(--accent);
@@ -117,6 +97,12 @@
       grid-template-columns: minmax(0, 1.55fr) minmax(290px, 0.95fr);
       gap: 1.5rem;
       align-items: start;
+    }
+
+    .play-layout > *,
+    .controls-stack > *,
+    .bellman-card > * {
+      min-width: 0;
     }
 
     .board-card {
@@ -151,14 +137,9 @@
       background: var(--surface-alt);
       color: var(--text-muted);
       font-size: 0.82rem;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
       transition: border-color var(--ease), background-color var(--ease), color var(--ease);
-    }
-
-    .mode-btn:hover {
-      border-color: var(--border-strong);
-      color: var(--text);
     }
 
     .mode-dot {
@@ -254,7 +235,7 @@
       color: var(--text-muted);
       font-family: var(--font-mono);
       font-size: 0.74rem;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
       transition: border-color var(--ease), background-color var(--ease), color var(--ease);
     }
@@ -308,6 +289,7 @@
     }
 
     .metric-box {
+      min-width: 0;
       padding: 0.7rem 0.85rem;
       border-radius: var(--radius-sm);
       border: 1px solid var(--border);
@@ -328,7 +310,7 @@
       display: block;
       font-family: var(--font-mono);
       font-size: 0.9rem;
-      font-weight: 600;
+      font-weight: 700;
       color: var(--text);
     }
 
@@ -341,7 +323,7 @@
     .panel-section-title {
       font-family: var(--font-mono);
       font-size: 0.73rem;
-      font-weight: 600;
+      font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.05em;
       color: var(--accent);
@@ -372,7 +354,7 @@
       justify-content: space-between;
       gap: 0.5rem;
       font-size: 0.88rem;
-      font-weight: 600;
+      font-weight: 700;
       color: var(--text);
     }
 
@@ -413,7 +395,7 @@
       background: var(--surface-alt);
       color: var(--text-muted);
       font-size: 0.81rem;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
       transition: border-color var(--ease), background-color var(--ease), color var(--ease);
     }
@@ -457,6 +439,7 @@
     /* Status Banner */
     .status-banner {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 0.6rem;
@@ -490,6 +473,7 @@
       color: var(--text);
       line-height: 1.65;
       overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
     }
 
     .formula-sub {
@@ -516,13 +500,47 @@
       }
     }
 
+    @media (max-width: 600px) {
+      .page-header {
+        padding-block: 2.25rem 1.5rem;
+      }
+
+      .bellman-card {
+        padding: 1.25rem;
+      }
+    }
+
     @media (max-width: 560px) {
       .tutorial-grid {
         grid-template-columns: 1fr;
+        margin-bottom: 1.5rem;
       }
 
       .board-card {
         padding: 0.95rem;
+      }
+
+      .mode-btn {
+        flex: 1 1 calc(50% - 0.4rem);
+        justify-content: center;
+      }
+
+      .playback-bar {
+        padding: 0.75rem 0.85rem;
+      }
+
+      .playback-btns {
+        width: 100%;
+      }
+
+      .playback-btns .btn {
+        flex: 1 1 auto;
+        justify-content: center;
+      }
+
+      .speed-group {
+        width: 100%;
+        justify-content: flex-end;
       }
 
       .telemetry-grid {
@@ -530,6 +548,10 @@
       }
 
       .btn-grid-2 {
+        grid-template-columns: 1fr;
+      }
+
+      .noise-switch {
         grid-template-columns: 1fr;
       }
     }
@@ -858,6 +880,11 @@
         [0, 3], [1, 3], [3, 3], [4, 3],
         [2, 5]
       ];
+
+      const NOISE_NOTE_DETERMINISTIC =
+        "Actions move strictly in the chosen direction. Switch to <strong>20% Slip Noise</strong> (80% intended, 10% left, 10% right) to see risk-averse routing around &minus;1.";
+      const NOISE_NOTE_SLIP =
+        "<strong>20% Slip Noise active:</strong> 80% intended direction, 10% left, 10% right. Notice how &pi;* routes around the &minus;1 trap when risk outweighs distance.";
 
       /* ---------------- Mutable World & Playback State ---------------- */
       let start = { r: DEFAULT_START.r, c: DEFAULT_START.c };
@@ -1213,7 +1240,7 @@
             const endCell = optimalPath[agentStepIdx];
             agentPos = { r: endCell.r, c: endCell.c };
             isPlaying = false;
-            if (pathOutcome === "goal" || pathOutcome === "trap") {
+            if (!prefersReducedMotion && (pathOutcome === "goal" || pathOutcome === "trap")) {
               terminalPulse = 0.01;
               terminalPulseType = pathOutcome;
             }
@@ -1222,11 +1249,15 @@
           } else {
             const from = optimalPath[agentStepIdx];
             const to = optimalPath[agentStepIdx + 1];
-            const eased = easeInOutCubic(stepProgress);
-            agentPos = {
-              r: from.r + (to.r - from.r) * eased,
-              c: from.c + (to.c - from.c) * eased
-            };
+            if (prefersReducedMotion) {
+              agentPos = { r: from.r, c: from.c };
+            } else {
+              const eased = easeInOutCubic(stepProgress);
+              agentPos = {
+                r: from.r + (to.r - from.r) * eased,
+                c: from.c + (to.c - from.c) * eased
+              };
+            }
             updateTelemetryNumbers();
           }
         }
@@ -1261,7 +1292,11 @@
         }
         const cell = optimalPath[agentStepIdx];
         agentPos = { r: cell.r, c: cell.c };
-        if (agentStepIdx === optimalPath.length - 1 && (pathOutcome === "goal" || pathOutcome === "trap")) {
+        if (
+          !prefersReducedMotion &&
+          agentStepIdx === optimalPath.length - 1 &&
+          (pathOutcome === "goal" || pathOutcome === "trap")
+        ) {
           terminalPulse = 0.01;
           terminalPulseType = pathOutcome;
           lastFrameTs = 0;
@@ -1275,32 +1310,33 @@
         btnPlay.innerHTML = isPlaying ? "&#10074;&#10074; Pause Agent" : "&#9654; Play Agent";
       }
 
-      /* ---------------- Canvas Theme Palette Reader ---------------- */
+      /* ---------------- Canvas Palette Reader (Light Mode) ---------------- */
       function getPalette() {
         const s = getComputedStyle(document.documentElement);
         const read = function (name, fallback) {
           return (s.getPropertyValue(name) || "").trim() || fallback;
         };
-        const isDark = LDL.getTheme() === "dark";
         return {
-          isDark: isDark,
-          bg: read("--bg", isDark ? "#0b1120" : "#f8f9fc"),
-          surface: read("--surface", isDark ? "#111b2e" : "#ffffff"),
-          surfaceAlt: read("--surface-alt", isDark ? "#18253e" : "#eff3f9"),
-          border: read("--border", isDark ? "#243451" : "#dce3ee"),
-          borderStrong: read("--border-strong", isDark ? "#354b72" : "#c2cede"),
-          text: read("--text", isDark ? "#e8eef7" : "#0f172a"),
-          textMuted: read("--text-muted", isDark ? "#94a3b8" : "#475569"),
-          accent: read("--accent", isDark ? "#60a5fa" : "#1d4ed8"),
-          accentContrast: read("--accent-contrast", isDark ? "#0b1120" : "#ffffff"),
-          reward: read("--reward", isDark ? "#fbbf24" : "#b45309"),
-          rewardSoft: read("--reward-soft", isDark ? "rgba(251,191,36,0.18)" : "#fef3c7"),
-          start: read("--start", isDark ? "#2dd4bf" : "#0f766e"),
-          startSoft: read("--start-soft", isDark ? "rgba(45,212,191,0.18)" : "#ccfbf1"),
-          trap: read("--trap", isDark ? "#fb7185" : "#be123c"),
-          trapSoft: read("--trap-soft", isDark ? "rgba(251,113,133,0.18)" : "#ffe4e6"),
-          wallFill: isDark ? "#1e2d48" : "#cbd5e1",
-          wallStripe: isDark ? "rgba(255,255,255,0.06)" : "rgba(15,23,42,0.06)"
+          bg: read("--bg", "#fafaf8"),
+          surface: read("--surface", "#ffffff"),
+          surfaceAlt: read("--surface-alt", "#f3f4f6"),
+          border: read("--border", "#e2e5ea"),
+          borderStrong: read("--border-strong", "#cbd2dc"),
+          text: read("--text", "#0f172a"),
+          textMuted: read("--text-muted", "#475569"),
+          accent: read("--accent", "#1d4ed8"),
+          accentSoft: read("--accent-soft", "rgba(29, 78, 216, 0.14)"),
+          accentContrast: read("--accent-contrast", "#ffffff"),
+          reward: read("--reward", "#b45309"),
+          rewardSoft: read("--reward-soft", "#fef3c7"),
+          start: read("--start", "#0f766e"),
+          startSoft: read("--start-soft", "#ccfbf1"),
+          trap: read("--trap", "#be123c"),
+          trapSoft: read("--trap-soft", "#ffe4e6"),
+          wallFill: "#cbd5e1",
+          wallStripe: "rgba(15, 23, 42, 0.06)",
+          fontSans: read("--font-sans", "Arial, Helvetica, sans-serif"),
+          fontMono: read("--font-mono", "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace")
         };
       }
 
@@ -1316,20 +1352,14 @@
         c2d.closePath();
       }
 
-      function valueHeatColor(val, isDark) {
+      function valueHeatColor(val) {
         const clamped = Math.max(-1, Math.min(1, val));
         if (Math.abs(clamped) < 0.005) return null;
+        const alpha = 0.05 + Math.abs(clamped) * 0.18;
         if (clamped > 0) {
-          const alpha = isDark ? 0.06 + clamped * 0.22 : 0.05 + clamped * 0.18;
-          return isDark
-            ? "rgba(96, 165, 250, " + alpha.toFixed(3) + ")"
-            : "rgba(29, 78, 216, " + alpha.toFixed(3) + ")";
-        } else {
-          const alpha = isDark ? 0.06 + Math.abs(clamped) * 0.22 : 0.05 + Math.abs(clamped) * 0.18;
-          return isDark
-            ? "rgba(251, 113, 133, " + alpha.toFixed(3) + ")"
-            : "rgba(190, 18, 60, " + alpha.toFixed(3) + ")";
+          return "rgba(29, 78, 216, " + alpha.toFixed(3) + ")";
         }
+        return "rgba(190, 18, 60, " + alpha.toFixed(3) + ")";
       }
 
       function drawArrow(c2d, cx, cy, actionIdx, size, color) {
@@ -1457,7 +1487,7 @@
               ctx.fillStyle = p.trapSoft;
               ctx.fill();
             } else {
-              const heat = valueHeatColor(V[r][c], p.isDark);
+              const heat = valueHeatColor(V[r][c]);
               if (heat) {
                 ctx.fillStyle = heat;
                 ctx.fill();
@@ -1484,7 +1514,7 @@
             }
             ctx.stroke();
 
-            // Subtle corner coordinate on hover or empty cells (keeps small screens clean)
+            // Subtle hover outline (mouse pointers only)
             if (hoverCell && hoverCell.r === r && hoverCell.c === c) {
               roundedRect(ctx, o.x + 2, o.y + 2, cellW - 4, cellH - 4, Math.max(4, cellRadius - 2));
               ctx.strokeStyle = p.accent;
@@ -1501,24 +1531,24 @@
 
             if (goalCell) {
               ctx.fillStyle = p.reward;
-              ctx.font = "700 " + Math.max(12, Math.round(minDim * 0.29)) + "px JetBrains Mono, monospace";
+              ctx.font = "700 " + Math.max(12, Math.round(minDim * 0.29)) + "px " + p.fontMono;
               ctx.textAlign = "center";
               ctx.textBaseline = "middle";
               ctx.fillText("+1", cx, cy - minDim * 0.08);
 
-              ctx.font = "600 " + Math.max(9, Math.round(minDim * 0.14)) + "px Inter, sans-serif";
+              ctx.font = "700 " + Math.max(9, Math.round(minDim * 0.14)) + "px " + p.fontSans;
               ctx.fillText("GOAL", cx, cy + minDim * 0.22);
               continue;
             }
 
             if (trapCell) {
               ctx.fillStyle = p.trap;
-              ctx.font = "700 " + Math.max(12, Math.round(minDim * 0.29)) + "px JetBrains Mono, monospace";
+              ctx.font = "700 " + Math.max(12, Math.round(minDim * 0.29)) + "px " + p.fontMono;
               ctx.textAlign = "center";
               ctx.textBaseline = "middle";
               ctx.fillText("−1", cx, cy - minDim * 0.08);
 
-              ctx.font = "600 " + Math.max(9, Math.round(minDim * 0.14)) + "px Inter, sans-serif";
+              ctx.font = "700 " + Math.max(9, Math.round(minDim * 0.14)) + "px " + p.fontSans;
               ctx.fillText("TRAP", cx, cy + minDim * 0.22);
               continue;
             }
@@ -1530,8 +1560,8 @@
               ctx.fillStyle = p.start;
               ctx.fill();
 
-              ctx.fillStyle = p.isDark ? "#0b1120" : "#ffffff";
-              ctx.font = "700 " + Math.max(10, Math.round(badgeSize * 0.62)) + "px JetBrains Mono, monospace";
+              ctx.fillStyle = p.accentContrast;
+              ctx.font = "700 " + Math.max(10, Math.round(badgeSize * 0.62)) + "px " + p.fontMono;
               ctx.textAlign = "center";
               ctx.textBaseline = "middle";
               ctx.fillText("S", o.x + 5 + badgeSize / 2, o.y + 5 + badgeSize / 2 + 0.5);
@@ -1547,10 +1577,11 @@
             // Value V(s) number
             if (showValues) {
               ctx.fillStyle = p.text;
-              ctx.font = "600 " + Math.max(9, Math.round(minDim * 0.175)) + "px JetBrains Mono, monospace";
+              ctx.font = "700 " + Math.max(9, Math.round(minDim * 0.175)) + "px " + p.fontMono;
               ctx.textAlign = "center";
               ctx.textBaseline = "middle";
-              const valY = showArrows && policy[r][c] >= 0 ? cy + minDim * 0.24 : cy + (startCell ? minDim * 0.12 : 0);
+              const valY =
+                showArrows && policy[r][c] >= 0 ? cy + minDim * 0.24 : cy + (startCell ? minDim * 0.12 : 0);
               ctx.fillText(V[r][c].toFixed(2), cx, valY);
             }
           }
@@ -1567,7 +1598,7 @@
           }
 
           // Soft outer glow
-          ctx.strokeStyle = p.isDark ? "rgba(96, 165, 250, 0.28)" : "rgba(29, 78, 216, 0.18)";
+          ctx.strokeStyle = "rgba(29, 78, 216, 0.18)";
           ctx.lineWidth = Math.max(7, Math.min(cellW, cellH) * 0.14);
           ctx.lineCap = "round";
           ctx.lineJoin = "round";
@@ -1633,7 +1664,7 @@
         // Outer halo
         ctx.beginPath();
         ctx.arc(ax, ay, puckR * 1.48, 0, Math.PI * 2);
-        ctx.fillStyle = p.isDark ? "rgba(96, 165, 250, 0.26)" : "rgba(29, 78, 216, 0.2)";
+        ctx.fillStyle = "rgba(29, 78, 216, 0.2)";
         ctx.fill();
 
         // Main circular puck body
@@ -1832,7 +1863,8 @@
         }
       }
 
-      canvas.addEventListener("mousemove", function (e) {
+      canvas.addEventListener("pointermove", function (e) {
+        if (e.pointerType !== "mouse") return;
         const cell = cellFromPointerEvent(e);
         const changed =
           (cell && (!hoverCell || cell.r !== hoverCell.r || cell.c !== hoverCell.c)) ||
@@ -1844,7 +1876,7 @@
         }
       });
 
-      canvas.addEventListener("mouseleave", function () {
+      canvas.addEventListener("pointerleave", function () {
         if (hoverCell) {
           hoverCell = null;
           setHoverHintText(null);
@@ -1899,10 +1931,7 @@
             b.classList.toggle("is-active", active);
             b.setAttribute("aria-pressed", active ? "true" : "false");
           });
-          noiseNoteEl.innerHTML =
-            slipNoise > 0
-              ? "<strong>20% Slip Noise active:</strong> 80% intended direction, 10% left, 10% right. Notice how &pi;* routes around the &minus;1 trap when risk outweighs distance."
-              : "Actions move strictly in the chosen direction. Switch to <strong>20% Slip Noise</strong> (80% intended, 10% left, 10% right) to see risk-averse routing around &minus;1.";
+          noiseNoteEl.innerHTML = slipNoise > 0 ? NOISE_NOTE_SLIP : NOISE_NOTE_DETERMINISTIC;
           initValueTables();
           convergeValueIteration();
           resetAgentToStart();
@@ -1930,7 +1959,7 @@
             resetAgentToStart();
             startAnimation();
           } else if (step === 4) {
-            // Toggle slip noise to 20% to playnstrate risk-averse routing
+            // Toggle slip noise to 20% to demonstrate risk-averse routing
             if (slipNoise === 0) {
               noiseBtns[1].click();
               LDL.showToast("Step 4: Enabled 20% slip noise — watch how the optimal path shifts!");
@@ -2013,11 +2042,7 @@
         draw();
       });
 
-      /* ---------------- Theme & Resize Sync ---------------- */
-      window.addEventListener("ldl:themechange", function () {
-        draw();
-      });
-
+      /* ---------------- Resize Sync ---------------- */
       window.addEventListener("resize", resizeCanvas);
 
       /* ---------------- Bootstrap ---------------- */
@@ -2038,6 +2063,7 @@
         noiseBtns[0].setAttribute("aria-pressed", "true");
         noiseBtns[1].classList.remove("is-active");
         noiseBtns[1].setAttribute("aria-pressed", "false");
+        noiseNoteEl.innerHTML = NOISE_NOTE_DETERMINISTIC;
 
         initValueTables();
         convergeValueIteration();
