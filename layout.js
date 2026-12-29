@@ -17,7 +17,7 @@
     { id: "contact", label: "Contact", href: "contact/" }
   ];
 
-  const MOBILE_BREAKPOINT = 960;
+  const MOBILE_BREAKPOINT = 980;
 
   // Ensure light mode and clear any previously saved dark-mode preference
   document.documentElement.removeAttribute("data-theme");
