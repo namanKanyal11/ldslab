@@ -17,6 +17,8 @@
     { id: "contact", label: "Contact", href: "contact/" }
   ];
 
+  const MOBILE_BREAKPOINT = 960;
+
   // Ensure light mode and clear any previously saved dark-mode preference
   document.documentElement.removeAttribute("data-theme");
   try {
@@ -127,7 +129,7 @@
     }
   }
 
-  // ---------- Inline Logo & Menu Icon ----------
+  // ---------- Inline Logo & Menu Icons ----------
   function logoSvg() {
     return (
       '<svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">' +
@@ -142,8 +144,13 @@
   }
 
   const MENU_ICON =
-    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
     '<path d="M4 7h16M4 12h16M4 17h16"/>' +
+    "</svg>";
+
+  const CLOSE_ICON =
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+    '<path d="M6 6l12 12M18 6L6 18"/>' +
     "</svg>";
 
   // ---------- Build Navbar ----------
@@ -159,7 +166,9 @@
     const linksHtml = NAV_ITEMS.map(function (item) {
       const isActive = CURRENT_PAGE === item.id;
       return (
-        '<li><a href="' +
+        "<li" +
+        (isActive ? ' class="is-active"' : "") +
+        '><a href="' +
         escapeHtml(resolve(item.href)) +
         '"' +
         (isActive ? ' class="is-active" aria-current="page"' : "") +
@@ -170,7 +179,6 @@
     }).join("");
 
     header.innerHTML =
-      '<div class="progress-bar" id="scroll-progress" aria-hidden="true"></div>' +
       '<div class="container nav-inner">' +
       '  <a class="brand" href="' + escapeHtml(resolve("")) + '">' +
       logoSvg() +
@@ -178,7 +186,7 @@
       '      <span class="brand-name">' + escapeHtml(META.labName) + "</span>" +
       "    </span>" +
       "  </a>" +
-      '  <nav aria-label="Primary navigation">' +
+      '  <nav class="desktop-nav" aria-label="Primary navigation">' +
       '    <ul class="nav-links">' + linksHtml + "</ul>" +
       "  </nav>" +
       '  <button type="button" class="icon-btn menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav">' +
@@ -197,12 +205,14 @@
       mobileNav.classList.remove("is-open");
       menuBtn.setAttribute("aria-expanded", "false");
       menuBtn.setAttribute("aria-label", "Open menu");
+      menuBtn.innerHTML = MENU_ICON;
     }
 
     menuBtn.addEventListener("click", function () {
       const open = mobileNav.classList.toggle("is-open");
       menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
       menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+      menuBtn.innerHTML = open ? CLOSE_ICON : MENU_ICON;
     });
 
     mobileNav.querySelectorAll("a").forEach(function (link) {
@@ -223,7 +233,7 @@
     });
 
     window.addEventListener("resize", function () {
-      if (window.innerWidth > 900) closeMenu();
+      if (window.innerWidth > MOBILE_BREAKPOINT) closeMenu();
     });
   }
 
@@ -290,17 +300,14 @@
       "</div>";
   }
 
-  // ---------- Episode-Progress Scroll Bar ----------
-  function initScrollProgress() {
-    const bar = document.getElementById("scroll-progress");
-    if (!bar) return;
+  // ---------- Subtle Header Elevation on Scroll ----------
+  function initHeaderScrollState() {
+    const header = document.getElementById("site-header");
+    if (!header) return;
 
     let ticking = false;
-    function updateBar() {
-      const doc = document.documentElement;
-      const scrollable = doc.scrollHeight - window.innerHeight;
-      const pct = scrollable > 0 ? Math.min(100, Math.max(0, (window.scrollY / scrollable) * 100)) : 0;
-      bar.style.width = pct.toFixed(2) + "%";
+    function updateState() {
+      header.classList.toggle("is-scrolled", window.scrollY > 4);
       ticking = false;
     }
 
@@ -308,14 +315,13 @@
       "scroll",
       function () {
         if (!ticking) {
-          window.requestAnimationFrame(updateBar);
+          window.requestAnimationFrame(updateState);
           ticking = true;
         }
       },
       { passive: true }
     );
-    window.addEventListener("resize", updateBar);
-    updateBar();
+    updateState();
   }
 
   // ---------- Public Helpers for All Pages ----------
@@ -334,5 +340,5 @@
 
   renderHeader();
   renderFooter();
-  initScrollProgress();
+  initHeaderScrollState();
 })();
