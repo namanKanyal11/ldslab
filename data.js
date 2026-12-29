@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Learning and Decisions Lab (LDL) — Central Content Store
+   Learning & Decisions Lab (LDL / LDS) — Central Content Store
    --------------------------------------------------------------------------
    EDITING GUIDE FOR FUTURE LAB STUDENTS (works right in GitHub's web editor):
    1. Keep quotes ("..."), colons (:), and commas (,) between items intact.
@@ -16,7 +16,7 @@ const LAB_DATA = {
     tagline: "Reinforcement Learning, Sequential Decision-Making & Adaptive Control",
     institute: "Indian Institute of Science Education and Research, Bhopal",
     instituteShort: "IISER Bhopal",
-    email: "vivekdeulkar@iiserb.ac.in", 
+    email: "vivekdeulkar@iiserb.ac.in",
     locationLines: [
       "[Academic Building - 5]",
       "Bhopal Bypass Road, Bhauri",
@@ -30,7 +30,7 @@ const LAB_DATA = {
     lastUpdated: "December 2026"
   },
 
-  /* ---------------- About the Lab & Vision (Home Page) ---------------- */
+  /* ---------------- About the Lab & Vision (Home Page Split Tabs) ---------------- */
   about: {
     heading: "About the Lab",
     paragraphs: [
@@ -39,7 +39,7 @@ const LAB_DATA = {
     vision: {
       heading: "Our Vision",
       paragraphs: [
-        "We aim to advance the science of learning. control and decision making for complex systems, and to translate it into practical solutions that are safe, efficient, resilient and broadly beneficial to society."
+        "We aim to advance the science of learning, control and decision making for complex systems, and to translate it into practical solutions that are safe, efficient, resilient and broadly beneficial to society."
       ]
     }
   },
@@ -51,7 +51,7 @@ const LAB_DATA = {
     { value: "9", label: "Active Lab Members (Placeholder)" }
   ],
 
-  /* ---------------- Recent News (Top 5 shown on Home) ---------------- */
+  /* ---------------- Recent News (Drives Home Ticker + All Updates Modal) ---------------- */
   news: [
     {
       date: "Dec 2026",
@@ -86,21 +86,20 @@ const LAB_DATA = {
   ],
 
   /* ---------------- Research Topics (Editable! Drives Research + Home) ----------------
-     - Research page alternates Left/Right rows automatically from array order.
-     - Set featured: true to display a topic card on the Home page.
-     - visual.type can be:
-         "svg"   -> built-in theme-aware diagram ("offline-safe" | "multi-agent" | "bandits" | "control")
-         "image" -> path to your own diagram/photo, e.g. "assets/research/my-diagram.webp"
+   - Research page alternates Left/Right rows automatically from array order.
+   - `subtitle` is shown on the Home page Research Themes card (keep under ~72 chars).
+   - `summary` is shown in full on the Research page.
   ----------------------------------------------------------------------------------- */
   researchAreas: [
     {
       id: "Control and Dynamical Systems",
       code: "π₁",
       title: "Control and Dynamical Systems",
+      subtitle: "Robust, adaptive & MPC control with stability and safety guarantees",
       summary:
         "Our work in control and dynamical systems focuses on the modeling and analysis of complex systems operating under uncertainty and physical constraints. We design robust and adaptive control methods alongside state estimation techniques to maintain reliable performance in noisy, changing environments. By integrating model predictive control (MPC) with rigorous stability, safety, and verification guarantees, we build principled controllers that behave predictably in real-world engineering systems.",
       // tags: ["Offline RL", "Safe RL", "Constrained MDPs"],
-      image: "assets/research/control-dynamical-systems.webp",
+      image: "assets/research/control-dynamical-systems.webp"
       // relatedProject: "Constraint-Aware Offline Policy Evaluation",
       // featured: true
     },
@@ -108,10 +107,11 @@ const LAB_DATA = {
       id: "Machine Learning and Reinforcement Learning",
       code: "π₂",
       title: "Machine Learning and Reinforcement Learning",
+      subtitle: "Model-based & model-free RL for sample-efficient, safe learning",
       summary:
         "Our research in machine learning and reinforcement learning studies sequential decision making in complex, uncertain environments. We develop both model-based and model-free RL algorithms, combining deep and representation learning with principled function approximation to handle high-dimensional state and action spaces. With an emphasis on sample-efficient and safe learning, our work bridges theoretical guarantees with dependable performance in real-world applications.",
       // tags: ["Multi-Agent", "Game Theory", "Decentralized Control"],
-      image: "assets/research/ml-rl.webp",
+      image: "assets/research/ml-rl.webp"
       // relatedProject: "Decentralized MARL Under Communication Budgets",
       // featured: true
     },
@@ -119,32 +119,35 @@ const LAB_DATA = {
       id: "Optimization and Decision Making",
       code: "π₃",
       title: "Optimization and Decision Making",
+      subtitle: "Convex/nonconvex optimization, dynamic programming & optimal control",
       summary:
         "Our work in optimization and decision making develops mathematical and algorithmic foundations across both convex and nonconvex optimization. We draw on dynamic programming and optimal control to formulate and solve complex, multi-stage problems with rigorous performance guarantees. Centered on decision making under uncertainty, this research yields principled, resilient strategies that perform reliably even when models, environments, or objectives are only partially known.",
       // tags: ["Bandits", "Theory", "Exploration"],
-      image: "assets/research/optimization-decision-making.webp",
+      image: "assets/research/optimization-decision-making.webp"
       // relatedProject: "Minimax Rates for Structured Non-Stationary Bandits",
       // featured: true
     },
     {
-      id: "Stochastic Systems and Data- Driven Modeling",
+      id: "Stochastic Systems and Data-Driven Modeling",
       code: "π₄",
-      title: "Stochastic Systems and Data- Driven Modeling",
+      title: "Stochastic Systems and Data-Driven Modeling",
+      subtitle: "Probabilistic inference, networked systems & digital twins",
       summary:
         "Our research in stochastic systems and data-driven modeling uses probabilistic modeling and inference to represent uncertainty and hidden dynamics in complex environments. We develop resilient methods for learning from limited and noisy data, scaling them to analyze and coordinate networked and large-scale systems. By pairing these analytical models with simulation and digital twins, we enable accurate forecasting, validation, and testing for real-world engineering processes.",
       // tags: ["Control", "Planning", "Applications"],
-      image: "assets/research/stochastic-modeling.webp",
+      image: "assets/research/stochastic-modeling.webp"
       // relatedProject: "Adaptive Scheduling with Feedback-Aware Policies",
       // featured: false
     },
     {
-      id: "Data-driven Modeling of System Degradation",
-      code: "π₄",
-      title: "Data-driven Modeling of System Degradation",
+      id: "Data-Driven Modeling of System Degradation",
+      code: "π₅",
+      title: "Data-Driven Modeling of System Degradation",
+      subtitle: "Wear, lifetime & health-aware control from physics and data",
       summary:
         "Our work in data-driven modeling of system degradation combines physics-inspired and data-driven models to characterize how complex engineering systems age under varying operating loads. We apply cycle counting and degradation modeling (e.g., rainflow-based approaches) to quantify cumulative wear and support uncertainty-aware lifetime modeling. Through direct integration with control and decision making, these models enable health-aware strategies that extend operational life while preserving safety and performance.",
       // tags: ["Control", "Planning", "Applications"],
-      image: "assets/research/system-degradation.webp",
+      image: "assets/research/system-degradation.webp"
       // relatedProject: "Adaptive Scheduling with Feedback-Aware Policies",
       // featured: false
     }
@@ -218,14 +221,14 @@ const LAB_DATA = {
       shortBio:
         "My research interests are decision-making in dynamic and uncertain environments- reinforcement learning, optimization and control with application focus on renewable integration, electricity markets, and applying artificial intelligence to energy systems.",
       bioParagraphs: [
-        " Dr. Vivek Deulkar leads the Learning and Decisions Lab at the Indian Institute of Science Education and Research, Bhopal. He works at the intersection of machine learning, reinforcement learning, operations research, and decision sciences for intelligent, data-driven, stochastic resource-constrained systems, with a focus on multi-agent interactions and learning-based control. The application focus is on renewable integration and electricity markets."
+        "Dr. Vivek Deulkar leads the Learning and Decisions Lab at the Indian Institute of Science Education and Research, Bhopal. He works at the intersection of machine learning, reinforcement learning, operations research, and decision sciences for intelligent, data-driven, stochastic resource-constrained systems, with a focus on multi-agent interactions and learning-based control. The application focus is on renewable integration and electricity markets."
       ],
       // interests: ["Reinforcement Learning", "Bandits", "Safe RL", "Multi-Agent Systems", "Control Theory"],
       scholar: "https://scholar.google.com/citations?user=sfjYZBwAAAAJ&hl=en",
       Homepage: "https://vivekdeulkar.github.io/",
-      linkedin: "https://www.linkedin.com/in/vivekdeulkar/",
-      // cvUrl: "",
-     },
+      linkedin: "https://www.linkedin.com/in/vivekdeulkar/"
+      // cvUrl: ""
+    },
 
     phd: [
       {
