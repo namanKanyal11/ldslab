@@ -1,50 +1,64 @@
 /* ==========================================================================
    Learning & Decisions Lab (LDL) — IISER Bhopal
-   Shared Stylesheet: Archival Paper & Cobalt
-   Footer: Midnight Slate (#111b2e)
+   Shared Stylesheet: Prussian Blueprint (Arial)
+   Footer: Deep Prussian Slate (#0c2035)
    100% static CSS — no preprocessor or build step required.
    ========================================================================== */
 
-/* ---------- 1. Design Tokens: Archival Paper & Cobalt ---------- */
+/* ---------- 1. Design Tokens: Prussian Blueprint ---------- */
 :root {
   color-scheme: light;
 
-  --bg: #fafaf8;
+  --bg: #f5f7fa;             /* Cool drafting vellum */
   --surface: #ffffff;
-  --surface-alt: #f2f3f5;
-  --nav-bg: #fafaf8;
-  --border: #e2e4e8;
-  --border-strong: #c8cdd6;
+  --surface-alt: #eaeff5;
+  --nav-bg: #ffffff;
+  --border: #d5dde7;
+  --border-strong: #b0bfd0;
 
-  --text: #0f172a;
-  --text-muted: #475569;
+  --text: #102033;           /* Deep Prussian ink */
+  --text-muted: #475a70;
 
-  --accent: #1d4ed8;         /* Cobalt */
-  --accent-hover: #1e40af;
-  --accent-soft: #e0e7ff;
+  --accent: #16426b;         /* Prussian Blue */
+  --accent-hover: #0f2f4d;
+  --accent-soft: #dfeaf5;
   --accent-contrast: #ffffff;
 
-  --reward: #b45309;         /* Warm amber for RL reward highlights */
-  --reward-soft: #fef3c7;
-  --start: #0f766e;          /* Teal for RL start state S */
-  --start-soft: #ccfbf1;
-  --trap: #be123c;           /* Rose for RL trap state -1 */
-  --trap-soft: #ffe4e6;
+  /* Colored Hero Surface Tokens (Prussian Blueprint) */
+  --hero-bg: #133453;
+  --hero-bg-deep: #0d253d;
+  --hero-grid: rgba(216, 232, 248, 0.075);
+  --hero-border: #1f4b75;
+  --hero-text: #f4f8fc;
+  --hero-muted: #c2d6e9;
+  --hero-accent: #7cc0f5;
+  --hero-card-bg: rgba(9, 27, 45, 0.52);
+  --hero-card-border: rgba(194, 214, 233, 0.22);
 
-  /* Footer tokens — Midnight Slate */
-  --footer-bg: #111b2e;
-  --footer-border: #243451;
-  --footer-heading: #e8eef7;
-  --footer-text: #cbd5e1;
-  --footer-muted: #94a3b8;
-  --footer-link-hover: #60a5fa;
+  /* Semantic RL & Tag Tokens (harmonized with Prussian palette) */
+  --reward: #9a5310;         /* Archival ochre */
+  --reward-soft: #fbf0df;
+  --start: #0e645d;          /* Drafting teal */
+  --start-soft: #ddf3f0;
+  --trap: #9f233c;           /* Muted crimson */
+  --trap-soft: #fbe4e9;
 
-  /* Flat archival ground — no radial glow */
-  --hero-wash: var(--bg);
+  /* Footer tokens — Deep Prussian Slate */
+  --footer-bg: #0c2035;
+  --footer-border: #1c3856;
+  --footer-heading: #e5eff8;
+  --footer-text: #c7d7e8;
+  --footer-muted: #8ea7c2;
+  --footer-link-hover: #7cc0f5;
 
-  --shadow-sm: none;
-  --shadow-md: 0 4px 14px -6px rgba(15, 23, 42, 0.1);
-  --shadow-lg: 0 14px 36px -14px rgba(15, 23, 42, 0.22);
+  /* Subpage header wash (light blueprint tint for high contrast) */
+  --hero-wash: #eaf0f6;
+
+  --shadow-sm: 0 1px 2px rgba(13, 37, 61, 0.05);
+  --shadow-md: 0 6px 18px -8px rgba(13, 37, 61, 0.14);
+  --shadow-lg: 0 16px 38px -14px rgba(13, 37, 61, 0.24);
+  --shadow-overlap: 0 12px 28px -14px rgba(13, 37, 61, 0.24),
+    0 2px 6px -2px rgba(13, 37, 61, 0.08);
 
   /* Layout & Typography (Arial) */
   --nav-height: 120px;
@@ -118,6 +132,11 @@ textarea {
   color: inherit;
 }
 
+code,
+pre {
+  font-family: var(--font-mono);
+}
+
 :focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
@@ -167,11 +186,11 @@ h1 {
 }
 
 h2 {
-  font-size: clamp(1.5rem, 2.6vw, 1.95rem);
+  font-size: clamp(1.45rem, 2.5vw, 1.9rem);
 }
 
 h3 {
-  font-size: 1.16rem;
+  font-size: 1.14rem;
 }
 
 p {
@@ -188,7 +207,7 @@ p:last-child {
 }
 
 .lead {
-  font-size: clamp(1.03rem, 1.4vw, 1.16rem);
+  font-size: clamp(1.03rem, 1.4vw, 1.15rem);
   color: var(--text-muted);
   max-width: 64ch;
 }
@@ -225,9 +244,13 @@ p:last-child {
 }
 
 .page-header {
-  padding-block: 3.25rem 2.25rem;
+  padding-block: 3.15rem 2.25rem;
   border-bottom: 1px solid var(--border);
-  background: var(--hero-wash);
+  background-color: var(--hero-wash);
+  background-image:
+    linear-gradient(to right, rgba(22, 66, 107, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(22, 66, 107, 0.045) 1px, transparent 1px);
+  background-size: 28px 28px;
 }
 
 .page-header .lead {
@@ -265,7 +288,7 @@ p:last-child {
 
 .site-header.is-scrolled {
   border-bottom-color: var(--border-strong);
-  box-shadow: 0 2px 14px -6px rgba(15, 23, 42, 0.14);
+  box-shadow: 0 3px 16px -8px rgba(13, 37, 61, 0.16);
 }
 
 .nav-inner {
@@ -302,7 +325,8 @@ p:last-child {
 }
 
 .brand-name {
-  font-size: 1.25rem;
+  font-family: var(--font-serif);
+  font-size: 1.24rem;
   font-weight: 700;
   letter-spacing: -0.02em;
   color: var(--text);
@@ -340,7 +364,7 @@ p:last-child {
   display: inline-flex;
   align-items: center;
   padding: 0.78rem 0.88rem;
-  font-size: 1.06rem;
+  font-size: 1.04rem;
   font-weight: 400;
   line-height: 1.2;
   color: var(--text-muted);
@@ -446,7 +470,7 @@ p:last-child {
   justify-content: space-between;
   padding: 0.9rem 1rem;
   border-radius: var(--radius-sm);
-  font-size: 1.08rem;
+  font-size: 1.06rem;
   font-weight: 400;
   line-height: 1.25;
   color: var(--text-muted);
@@ -486,7 +510,7 @@ p:last-child {
 
   .nav-links a {
     padding: 0.62rem 0.65rem;
-    font-size: 0.96rem;
+    font-size: 0.95rem;
   }
 
   .nav-links li.is-active::after {
@@ -515,7 +539,7 @@ p:last-child {
   }
 
   .brand-name {
-    font-size: 1.12rem;
+    font-size: 1.1rem;
   }
 }
 
@@ -534,7 +558,7 @@ p:last-child {
   }
 
   .brand-name {
-    font-size: 1rem;
+    font-size: 0.98rem;
   }
 }
 
@@ -593,7 +617,7 @@ p:last-child {
 }
 
 .btn-sm {
-  padding: 0.42rem 0.82rem;
+  padding: 0.44rem 0.85rem;
   font-size: 0.84rem;
 }
 
@@ -604,12 +628,12 @@ p:last-child {
   border-radius: var(--radius-md);
   padding: 1.4rem;
   box-shadow: var(--shadow-sm);
-  transition: border-color var(--ease);
+  transition: border-color var(--ease), box-shadow var(--ease);
 }
 
 .card-hover:hover {
   border-color: var(--accent);
-  box-shadow: none;
+  box-shadow: var(--shadow-md);
 }
 
 .pill-group {
@@ -625,7 +649,7 @@ p:last-child {
   border-radius: 3px;
   font-family: var(--font-mono);
   font-size: 0.72rem;
-  font-weight: 400;
+  font-weight: 700;
   letter-spacing: 0.02em;
   background: var(--surface-alt);
   color: var(--text-muted);
@@ -675,7 +699,7 @@ p:last-child {
   gap: 1.25rem;
 }
 
-/* Centered Home Hero (Institutional Masthead Scale) */
+/* Centered Hero (Institutional Masthead Scale) */
 .hero-editorial {
   background: var(--hero-wash);
   border-bottom: 1px solid var(--border);
@@ -700,7 +724,7 @@ p:last-child {
 }
 
 .hero-editorial .container {
-  max-width: none; /* Extra breathing room so the lab title stays single-line */
+  max-width: none;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -708,7 +732,6 @@ p:last-child {
   padding-inline: 1rem;
 }
 
-/* Standalone Home Hero Lab Title */
 .hero-lab-title {
   margin: 0 0 0.5rem;
   font-family: var(--font-serif);
@@ -795,7 +818,6 @@ p:last-child {
 }
 
 @media (max-width: 600px) {
-  /* Allow wrapping only on mobile screens */
   .hero-lab-title {
     white-space: normal;
     font-size: clamp(2rem, 8.2vw, 2.55rem);
@@ -864,7 +886,7 @@ tbody tr:last-child td {
   box-shadow: 0 0 0 3px var(--accent-soft);
 }
 
-/* ---------- 12. Footer (Midnight Slate) ---------- */
+/* ---------- 12. Footer (Deep Prussian Slate) ---------- */
 .site-footer {
   border-top: 1px solid var(--footer-border);
   background: var(--footer-bg);
@@ -942,7 +964,7 @@ tbody tr:last-child td {
   position: fixed;
   inset: 0;
   z-index: 300;
-  background: rgba(15, 23, 42, 0.62);
+  background: rgba(12, 32, 53, 0.64);
   backdrop-filter: blur(4px);
   display: none;
   align-items: center;
@@ -974,8 +996,8 @@ tbody tr:last-child td {
   max-width: min(360px, calc(100vw - 2.5rem));
   padding: 0.72rem 1rem;
   border-radius: var(--radius-sm);
-  background: var(--text);
-  color: var(--bg);
+  background: var(--footer-bg);
+  color: var(--hero-text);
   font-size: 0.88rem;
   font-weight: 400;
   box-shadow: var(--shadow-lg);
