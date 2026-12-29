@@ -63,26 +63,26 @@ const LAB_DATA = {
       date: "30 Dec 2026",
       tag: "Talk",
       text: "Dr. Vivek Deulkar speaks at IIT Hyderabad on energy storage under renewable uncertainty",
-      link: "people/"
-    },
-    {
-      date: "Aug 2026",
-      tag: "Talk",
-      text: "[Placeholder] Reading group launched its new series on bandits and sequential exploration.",
-      link: "research/"
-    },
-    {
-      date: "Jun 2026",
-      tag: "Grant",
-      text: "[Placeholder] Lab received seed support for safe multi-agent control experiments.",
-      link: "research/"
-    },
-    {
-      date: "Mar 2026",
-      tag: "Welcome",
-      text: "[Placeholder] Summer research internship applications are reviewed via our Contact page.",
-      link: "contact/"
+      // link: "people/"
     }
+    // {
+    //   date: "Aug 2026",
+    //   tag: "Talk",
+    //   text: "[Placeholder] Reading group launched its new series on bandits and sequential exploration.",
+    //   link: "research/"
+    // },
+    // {
+    //   date: "Jun 2026",
+    //   tag: "Grant",
+    //   text: "[Placeholder] Lab received seed support for safe multi-agent control experiments.",
+    //   link: "research/"
+    // },
+    // {
+    //   date: "Mar 2026",
+    //   tag: "Welcome",
+    //   text: "[Placeholder] Summer research internship applications are reviewed via our Contact page.",
+    //   link: "contact/"
+    // }
   ],
 
   /* ---------------- Research Topics (Editable! Drives Research + Home) ----------------
