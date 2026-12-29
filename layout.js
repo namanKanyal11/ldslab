@@ -131,17 +131,12 @@
 
   // ---------- Inline Logo & Menu Icons ----------
   function logoSvg() {
-    return (
-      '<svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">' +
-      '<rect width="64" height="64" rx="14" style="fill: var(--accent);"/>' +
-      '<path d="M32 11v42M11 32h42" stroke="rgba(255,255,255,0.22)" stroke-width="1.6"/>' +
-      '<circle cx="20" cy="44" r="4.8" style="fill: var(--start);"/>' +
-      '<path d="M20 39V26Q20 20 26 20H35" fill="none" style="stroke: var(--accent-contrast);" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>' +
-      '<path d="M31 14L38 20L31 26" fill="none" style="stroke: var(--accent-contrast);" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>' +
-      '<circle cx="45" cy="20" r="6" style="fill: var(--reward);"/>' +
-      "</svg>"
-    );
-  }
+  return (
+    '<img class="brand-mark" src="' +
+    escapeHtml(resolve("assets/lab-logo.webp")) +
+    '" alt="" aria-hidden="true">'
+  );
+}
 
   const MENU_ICON =
     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +

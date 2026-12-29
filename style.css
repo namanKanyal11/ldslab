@@ -313,8 +313,11 @@ p:last-child {
 }
 
 .brand-mark {
-  width: 52px;
-  height: 52px;
+  display: block;
+  width: auto;
+  height: 76px;          /* Use 48px–58px if your restored navbar is shorter */
+  max-width: 260px;      /* Keeps very wide logos from crowding the nav links */
+  object-fit: contain;   /* Guarantees the logo never stretches or squishes */
   flex-shrink: 0;
 }
 
@@ -496,8 +499,10 @@ p:last-child {
   }
 
   .brand-mark {
-    width: 44px;
-    height: 44px;
+    width: auto;
+    height: 62px;
+    max-width: 200px;
+
   }
 
   .brand-name {
@@ -534,8 +539,9 @@ p:last-child {
   }
 
   .brand-mark {
-    width: 42px;
-    height: 42px;
+    width: auto;
+    height: 54px;
+    max-width: 190px;
   }
 
   .brand-name {
@@ -553,8 +559,9 @@ p:last-child {
   }
 
   .brand-mark {
-    width: 36px;
-    height: 36px;
+    width: auto;
+    height: 44px;
+    max-width: 150px;
   }
 
   .brand-name {
