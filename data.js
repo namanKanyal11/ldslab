@@ -54,15 +54,15 @@ const LAB_DATA = {
   /* ---------------- Recent News (Drives Home Ticker + All Updates Modal) ---------------- */
   news: [
     {
-      date: "Dec 2026",
-      tag: "Paper",
-      text: "[Placeholder] One paper accepted at a leading ML conference on constrained offline RL.",
-      link: "publications/"
+      date: "25 July 2026",
+      tag: "Symposium",
+      text: "IISER Bhopal hosts a symposium on AI in energy systems"
+      // link: "publications/"
     },
     {
-      date: "Oct 2026",
-      tag: "Welcome",
-      text: "[Placeholder] Two new BS-MS thesis students joined the lab for Fall 2026.",
+      date: "30 Dec 2026",
+      tag: "Talk",
+      text: "Dr. Vivek Deulkar speaks at IIT Hyderabad on energy storage under renewable uncertainty",
       link: "people/"
     },
     {
