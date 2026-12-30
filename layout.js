@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Learning & Decisions Lab (LDL) — Shared Layout Engine
+   Learning & Decision Sciences Lab (LDL) — Shared Layout Engine
    Requires <body data-root="./" data-page="home"> (adjust data-root per depth:
    "./" at root, "../" in subpages, "../../" in people/pi/index.html).
    ========================================================================== */
@@ -37,7 +37,7 @@
 
   const META = Object.assign(
     {
-      labName: "Learning & Decisions Lab",
+      labName: "Learning & Decision Sciences Lab",
       shortName: "LDL",
       institute: "Indian Institute of Science Education and Research, Bhopal",
       instituteShort: "IISER Bhopal",

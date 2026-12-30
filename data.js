@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Learning & Decisions Lab (LDL / LDS) — Central Content Store
+   Learning & Decision Sciences Lab (LDL / LDS) — Central Content Store
    --------------------------------------------------------------------------
    EDITING GUIDE FOR FUTURE LAB STUDENTS (works right in GitHub's web editor):
    1. Keep quotes ("..."), colons (:), and commas (,) between items intact.
@@ -11,7 +11,7 @@
 const LAB_DATA = {
   /* ---------------- Lab Metadata (Navbar, Footer, Contact) ---------------- */
   meta: {
-    labName: "Learning & Decisions Lab",
+    labName: "Learning & Decision Sciences Lab",
     shortName: "LDS",
     tagline: "Reinforcement Learning, Sequential Decision-Making & Adaptive Control",
     institute: "Indian Institute of Science Education and Research, Bhopal",
