@@ -34,7 +34,7 @@ const LAB_DATA = {
   about: {
     heading: "About the Lab",
     paragraphs: [
-      "The Learning and Decision Sciences (LDS) lab develops models, algorithms and control strategies to make intelligent decisions in complex, uncertain and dynamic systems. We combine ideas from control theory, optimization, stochastic modeling and machine learning, with a focus on principled methods and rigorous validation through analysis and simulation."
+      "The Learning and Decision Sciences (LDS) lab develops models, algorithms, and control strategies using reinforcement learning to make intelligent decisions in complex, uncertain, and dynamic systems. With a primary focus on reinforcement learning, we combine ideas from control theory, optimization, stochastic modeling, and machine learning, emphasizing principled methods and rigorous validation through analysis and simulation."
     ],
     vision: {
       heading: "Our Vision",
