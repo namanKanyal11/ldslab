@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Resources — Learning &amp; Decisions Lab</title>
+  <meta
+    name="description"
+    content="Curated essays, notes, and reading links from the Learning &amp; Decisions Lab at IISER Bhopal."
+  >
+  <meta name="theme-color" content="#133453">
+
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="stylesheet" href="../style.css">
+
+  <style>
+    .resources-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      max-width: 78ch;
+    }
+
+    .resources-list li {
+      padding-block: 0.9rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .resources-list li:first-child {
+      padding-top: 0;
+    }
+
+    .resources-list li:last-child {
+      border-bottom: none;
+    }
+
+    .resources-list a {
+      font-size: 1.05rem;
+      line-height: 1.5;
+      color: var(--accent);
+      text-decoration: underline;
+      text-decoration-color: rgba(22, 66, 107, 0.35);
+      text-underline-offset: 4px;
+      transition: color var(--ease), text-decoration-color var(--ease);
+    }
+
+    .resources-list a:hover {
+      color: var(--accent-hover);
+      text-decoration-color: var(--accent-hover);
+    }
+  </style>
+</head>
+<body data-root="../" data-page="resources">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header id="site-header"></header>
+
+  <main id="main-content">
+    <section class="page-header">
+      <div class="container">
+        <h1>Resources</h1>
+        <!-- <p class="lead">Selected essays, lecture notes, and reading links.</p> -->
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <ul class="resources-list" id="resources-list"></ul>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="../data.js"></script>
+  <script src="../layout.js"></script>
+  <script>
+    (function () {
+      "use strict";
+
+      const DATA = typeof LAB_DATA !== "undefined" ? LAB_DATA : {};
+      const esc = window.LDL
+        ? LDL.escapeHtml
+        : function (s) {
+            return String(s == null ? "" : s)
+              .replace(/&/g, "&amp;")
+              .replace(/</g, "&lt;")
+              .replace(/>/g, "&gt;")
+              .replace(/"/g, "&quot;")
+              .replace(/'/g, "&#39;");
+          };
+      const resolve = window.LDL
+        ? LDL.resolve
+        : function (p) {
+            return p || "../";
+          };
+
+      const listEl = document.getElementById("resources-list");
+      const items = Array.isArray(DATA.resources) ? DATA.resources : [];
+
+      if (!items.length) {
+        listEl.innerHTML =
+          '<li class="muted">No resources listed yet.</li>';
+        return;
+      }
+
+      listEl.innerHTML = items
+        .filter(function (item) {
+          return item && item.title && item.url;
+        })
+        .map(function (item) {
+          const rawUrl = String(item.url).trim();
+          const isExternal = /^https?:\/\//i.test(rawUrl);
+          const href = isExternal ? rawUrl : resolve(rawUrl);
+
+          return (
+            "<li>" +
+            '<a href="' + esc(href) + '" target="_blank" rel="noopener noreferrer">' +
+            esc(item.title) +
+            "</a>" +
+            "</li>"
+          );
+        })
+        .join("");
+    })();
+  </script>
+</body>
+</html>

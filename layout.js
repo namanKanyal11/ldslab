@@ -12,7 +12,7 @@
     { id: "research", label: "Research", href: "research/" },
     { id: "people", label: "People", href: "people/" },
     { id: "publications", label: "Publications", href: "publications/" },
-    { id: "play", label: "RL Play", href: "play/" },
+    { id: "resources", label: "Resources", href: "resources/" },
     { id: "gallery", label: "Gallery", href: "gallery/" },
     { id: "contact", label: "Contact", href: "contact/" }
   ];

@@ -553,5 +553,12 @@ const LAB_DATA = {
       alt: "Evening campus coffee break placeholder",
       caption: "Late-evening coffee break outside the academic block."
     }
+  ],
+  resources: [
+    {
+      title: "An Essay on Art, Academia, and Life by Dimitri Bertsekas",
+      url: "https://www.mit.edu/~dimitrib/Academia_Art_and_Life.pdf" // Replace with your PDF URL or local file path
+    }
+    
   ]
 };
